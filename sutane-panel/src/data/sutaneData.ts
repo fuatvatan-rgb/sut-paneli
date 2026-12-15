@@ -122,6 +122,12 @@ export const TOP_SKU: SkuRow[] = [
   { id: 'lotus', name: 'Lotuslu Muhallebi', groupId: 'klasikler', qty: 484, tutar: 67730 },
   { id: 'frambuaz', name: 'Frambuazlı Muhallebi', groupId: 'klasikler', qty: 302, tutar: 40270 },
   { id: 'balkabak', name: 'Balkabaklı Muhallebi', groupId: 'klasikler', qty: 263, tutar: 36650, image: `${IMG}/balkabakli-muhallebi.webp` },
+  { id: 'cookie', name: 'Cookie Kurabiye', groupId: 'pastane', qty: 183, tutar: 28055 },
+  { id: 'dubai', name: 'Dubai Cup', groupId: 'pastane', qty: 87, tutar: 16965 },
+  { id: 'sansebastian', name: 'San Sebastian Cheesecake', groupId: 'pastane', qty: 75, tutar: 14625 },
+  { id: 'topdondurma', name: 'Top Dondurma', groupId: 'dondurma', qty: 716, tutar: 35800 },
+  { id: 'su', name: 'Su', groupId: 'icecek', qty: 1087, tutar: 27175 },
+  { id: 'turkkahve', name: 'Türk Kahvesi', groupId: 'sicak', qty: 304, tutar: 15200 },
 ]
 
 export const PURCHASE_PRODUCTS = [
