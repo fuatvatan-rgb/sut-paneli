@@ -61,16 +61,26 @@ export function SatisOzeti({
       </div>
 
       <div className="chips">
-        {PERIODS.map((p) => (
-          <button
-            key={p.id}
-            type="button"
-            className={`chip ${selection.period === p.id ? 'on' : ''}`}
-            onClick={() => onPeriod(p.id)}
-          >
-            {p.label}
-          </button>
-        ))}
+        {PERIODS.map((p) => {
+          // Ay çubuğundan seçimde period tumDonem kalır; chip'i o zaman kapat
+          const fromChartMonth =
+            selection.period === 'tumDonem' && selection.selectedMonth != null
+          const chipOn =
+            selection.period === p.id &&
+            !selection.selectedGroupId &&
+            !selection.selectedSkuId &&
+            !fromChartMonth
+          return (
+            <button
+              key={p.id}
+              type="button"
+              className={`chip ${chipOn ? 'on' : ''}`}
+              onClick={() => onPeriod(p.id)}
+            >
+              {p.label}
+            </button>
+          )
+        })}
       </div>
 
       <div className="tabs-row">
