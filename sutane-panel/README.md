@@ -8,13 +8,19 @@ Sütane Muhallebicisi (23 Nisan şubesi, Bursa Nilüfer) yönetim dashboard’u.
 
 ## Çalıştırma
 
+Repo kökünden veya bu klasörden:
+
 ```bash
-cd sutane-panel
-npm install
+# kök:
 npm run dev
+
+# veya:
+cd sutane-panel && npm install && npm run dev
 ```
 
 Tarayıcı: [http://localhost:3004](http://localhost:3004)
+
+Port **zorunlu** 3004 (`--strictPort`). Başka bir süreç 3004’ü tutuyorsa Vite hata verir; 5173’e düşmez.
 
 ## Menüler
 

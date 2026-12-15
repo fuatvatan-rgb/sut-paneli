@@ -1,0 +1,13 @@
+{
+  "name": "sut-paneli",
+  "private": true,
+  "description": "Sütane Patron Paneli — run from repo root or sutane-panel/",
+  "scripts": {
+    "predev": "npm install --prefix sutane-panel",
+    "dev": "npm run dev --prefix sutane-panel",
+    "build": "npm run build --prefix sutane-panel",
+    "build:pages": "VITE_BASE=/sut-paneli/ npm run build --prefix sutane-panel && rm -rf assets && cp -a sutane-panel/dist/index.html index.html && cp -a sutane-panel/dist/assets assets && cp -a sutane-panel/dist/favicon.svg favicon.svg 2>/dev/null || true",
+    "preview": "npm run preview --prefix sutane-panel",
+    "start": "npm run dev --prefix sutane-panel"
+  }
+}
