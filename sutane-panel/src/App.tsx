@@ -46,8 +46,11 @@ export default function App() {
     setSelection((s) => ({
       ...s,
       selectedMonth,
+      // Ay çubuğu seçimi dönem chip'ini geçersiz kılar; chip vurgusu kalkar
       period: selectedMonth ? 'tumDonem' : s.period,
       analysis: 'aylik',
+      selectedSkuId: null,
+      selectedGroupId: null,
     }))
   }
 
