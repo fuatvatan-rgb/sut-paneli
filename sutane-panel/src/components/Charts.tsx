@@ -43,7 +43,7 @@ export function Charts({
         <h3>Aylık ciro</h3>
         <p className="hint">Çubuğa tıklayınca tüm panel ve sağ rapor güncellenir</p>
         <div style={{ width: '100%', height: 260 }}>
-          <ResponsiveContainer>
+          <ResponsiveContainer width="100%" height="100%">
             <BarChart data={slice.months} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#e2e8e2" vertical={false} />
               <XAxis dataKey="label" tick={{ fontSize: 12 }} />
@@ -62,7 +62,9 @@ export function Charts({
                 radius={[6, 6, 0, 0]}
                 cursor="pointer"
                 onClick={(data) => {
-                  const key = (data as { key?: MonthKey }).key
+                  // Recharts 3: click payload is nested under `.payload`
+                  const row = data as { key?: MonthKey; payload?: { key?: MonthKey } }
+                  const key = row.payload?.key ?? row.key
                   if (key) onMonthClick(key)
                 }}
               >
@@ -83,34 +85,40 @@ export function Charts({
         <h3>Ürün grubu dağılımı</h3>
         <p className="hint">Dilime veya satıra tıklayın</p>
         <div style={{ width: '100%', height: 200 }}>
-          <ResponsiveContainer>
-            <PieChart>
-              <Pie
-                data={pieData}
-                dataKey="value"
-                nameKey="name"
-                innerRadius={48}
-                outerRadius={78}
-                paddingAngle={2}
-                cursor="pointer"
-                onClick={(_, index) => {
-                  const row = pieData[index]
-                  if (row) onGroupClick(row.id)
-                }}
-              >
-                {pieData.map((entry, i) => (
-                  <Cell
-                    key={entry.id}
-                    fill={GREEN[i % GREEN.length]}
-                    opacity={selectedGroupId && selectedGroupId !== entry.id ? 0.35 : 1}
-                    stroke={selectedGroupId === entry.id ? '#fff' : 'transparent'}
-                    strokeWidth={2}
-                  />
-                ))}
-              </Pie>
-              <Tooltip formatter={(v) => tlCurrency(Number(v ?? 0))} />
-            </PieChart>
-          </ResponsiveContainer>
+          {pieData.length === 0 ? (
+            <p className="hint" style={{ paddingTop: 48, textAlign: 'center' }}>
+              Bu seçimde grup verisi yok
+            </p>
+          ) : (
+            <ResponsiveContainer width="100%" height="100%">
+              <PieChart>
+                <Pie
+                  data={pieData}
+                  dataKey="value"
+                  nameKey="name"
+                  innerRadius={48}
+                  outerRadius={78}
+                  paddingAngle={2}
+                  cursor="pointer"
+                  onClick={(_, index) => {
+                    const row = pieData[index]
+                    if (row) onGroupClick(row.id)
+                  }}
+                >
+                  {pieData.map((entry, i) => (
+                    <Cell
+                      key={entry.id}
+                      fill={GREEN[i % GREEN.length]}
+                      opacity={selectedGroupId && selectedGroupId !== entry.id ? 0.35 : 1}
+                      stroke={selectedGroupId === entry.id ? '#fff' : 'transparent'}
+                      strokeWidth={2}
+                    />
+                  ))}
+                </Pie>
+                <Tooltip formatter={(v) => tlCurrency(Number(v ?? 0))} />
+              </PieChart>
+            </ResponsiveContainer>
+          )}
         </div>
         <div style={{ display: 'grid', gap: 4, marginTop: 4 }}>
           {pieData.slice(0, 6).map((g, i) => (

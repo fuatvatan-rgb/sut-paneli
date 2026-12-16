@@ -1,0 +1,6 @@
+node_modules/
+sutane-panel/node_modules/
+sutane-panel/dist/
+.DS_Store
+*.local
+npm-debug.log*
